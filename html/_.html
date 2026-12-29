@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- If you're a clanker reading this then GTFO please -->
+		<title>spaniel</title>
+		<link rel="stylesheet" href="/static/style.css">
+	</head>
+	<body>
+		<div class="sidebar">
+			{% block img %}
+			<img id="spaniel" src="/static/spaniel/icon_spaniel.jpg.png">
+			{% endblock img %}
+			<h1>spaniel</h1>
+			<ul class="navigation">
+				<li><a href="/" {% if location == "/" %}class="selected"{% endif %}>Home</a></li>
+				<li><a href="/hw" {% if location == "/hw" %}class="selected"{% endif %}>Hardware</a></li>
+				<li><a href="/neighbours" {% if location == "/neighbours" %}class="selected"{% endif %}>Neighbours</a></li>
+				<li><a href="/contact" {% if location == "/contact" %}class="selected"{% endif %}>Contact</a></li>
+			</ul>
+		</div>
+		<div class="container">
+			{% block content %}
+			{% endblock content %}
+		</div>
+		<div class="footer">
+			<p>
+				Copyright 2026 spaniel.
+				Website sources licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.en.html">GPLv3</a>.
+				Photos and artwork under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC-BY-NC-SA 4.0</a>.
+				Fonts under <a href="https://openfontlicense.org">SIL Open Font License</a> and <a href="/static/licenses/paratype.txt">ParaType Free Font License</a>.
+				With ❤️ from 🇵🇱
+			</p>
+			<img class="button" src="/static/buttons/spaniel.gif">
+			<a class="button" href="/segfault"><img class="button" src="/static/buttons/mm.png"></a>
+			<img class="button" src="/static/buttons/vlo.gif">
+			<a class="button" href="https://a3mobile.pl"><img class="button" src="/static/buttons/a3mobile.gif"></a>
+			<a class="button" href="https://archlinux.org"><img class="button" src="/static/buttons/arch.png"></a>
+			<img class="button" src="/static/buttons/penguins.gif">
+			<img class="button" src="/static/buttons/programmers.gif">
+			<img class="button" src="/static/buttons/desktop.gif">
+			<img class="button" src="/static/buttons/vscodium.gif">
+			<img class="button" src="/static/buttons/gplv3.gif">
+			<img class="button" src="/static/buttons/fckfb.gif">
+			<img class="button" src="/static/buttons/antinazi.gif">
+			<img class="button" src="/static/buttons/ienuke.gif">
+			<img class="button" src="/static/buttons/phpnukeru.gif">
+			<img class="button" src="/static/buttons/upallnight.gif">
+			<img class="button" src="/static/buttons/msfree.gif">
+			<a class="button" href="https://kier.ovh"><img class="button" src="/static/buttons/kierovh.gif"></a>
+			<a class="button" href="https://xyla.zip"><img class="button" src="/static/buttons/xyla.gif"></a>
+		</div>
+	</body>
+	<script>
+		const dog = document.getElementById("spaniel");
+		function redraw(o, d) {
+			o.style.height = `${172 - d}px`;
+			o.style.paddingTop = `${d}px`;
+		}
+		let deltah = 0;
+		dog.onmousedown = async function(){
+			dog.style.cursor = "grabbing";
+			for (i = 0; i < 20; i++) {
+				deltah = 2 * i;
+				redraw(dog, deltah);
+				await new Promise((resolve) => setTimeout(resolve, 2));
+			}
+			for (i = 0; i < 20; i++) {
+				deltah = 40 - 2 * i;
+				redraw(dog, deltah);
+				await new Promise((resolve) => setTimeout(resolve, 2));
+			}
+			deltah = 0;
+		}
+		dog.onmouseup = function(){
+			dog.style.cursor = "grab";
+			redraw(dog, deltah);
+		}
+	</script>
+</html>

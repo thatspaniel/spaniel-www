@@ -1,0 +1,31 @@
+{% extends "_.html" %}
+
+{% block img %}
+<img id="spaniel" src="/static/spaniel/icon_spaniel_vibing.jpg.png">
+{% endblock img %}
+
+{% block content %}
+<h2>My neighbours</h2>
+<p>A page dedicated to people I'd like to give a shout-out to.</p>
+
+<div class="image-grid">
+	<div>
+		<img src="https://kier.ovh/assets/me.jpg">
+		<p><b><a href="https://kier.ovh" style="font-family: 'Bulletin';">Kierownik223</a></b></p>
+		<p>
+			A friend of mine who's helped me get into computer networking and server administration.
+			He's a great programmer who motivates me to gain new skills, and, above all, a great friend.
+			CEO of <a href="https://marmak.net.pl">MARMAK</a> and part of the <a href="https://live.net.co">One Live Staff</a>.
+		</p>
+	</div>
+	<div>
+		<img src="https://maksydab.github.io/res/me.png">
+		<p><b><a href="https://maksydab.github.io" style="font-family: 'Bulletin';">maksydab</a></b></p>
+		<p>
+			A highly-skilled programmer and my great friend. He's very creative and always helps me
+			whenever I have doubts about my software's design.
+			Creator of <a href="https://github.com/maksydab/boblang">Boblang</a>, among many other projects.
+		</p>
+	</div>
+</div>
+{% endblock content %}

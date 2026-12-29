@@ -1,0 +1,10 @@
+{% extends "_.html" %}
+
+{% block img %}
+<img id="spaniel" src="/static/spaniel/icon_spaniel_trauma.jpg.png">
+{% endblock img %}
+
+{% block content %}
+<h2>Oof, an error!</h2>
+<p>HTTP {{ ecode }}: {{ ename }} :(</p>
+{% endblock content %}
