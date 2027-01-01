@@ -31,6 +31,12 @@ body {
 	height: 100vh;
 	background-color: var(--color-bg);
 	color: var(--color-fg);
+
+	/* bad way to scale everything probably
+	but the webpage was unreadable */
+	transform: scale(1.4);
+	transform-origin: 0 0;
+	width: 71vw;
 }
 
 h1, h2, h3, h4 {
@@ -56,12 +62,13 @@ b {
 div.sidebar {
 	background-color: var(--color-bg);
 	border-bottom: 1px solid var(--color-primary);
-	width: 100vw;
+	width: 100%;
 	padding: 0 5px;
 }
-div.sidebar img {
-	display: none;
+img#spaniel {
 	cursor: grab;
+	float: right;
+	display: none;
 }
 div.sidebar h1 {
 	display: block;
@@ -90,6 +97,7 @@ ul.navigation {
 	padding: 0;
 	list-style: none;
 	display: flex;
+	flex-wrap: wrap;
 }
 ul.navigation a {
 	font-family: "Bulletin";
@@ -159,16 +167,18 @@ a.button:hover {
 	/* Credits to Kiero, I'd lose my mind trying to come up with ts */
 	div.sidebar {
 		border-right: 1px solid var(--color-primary);
+		border-bottom: none;
 		width: 250px;
-		height: 100vh;
+		height: 100%;
 		position: fixed;
 		top: 0;
 		left: 0;
 		overflow-x: hidden;
 		overflow-wrap: break-word;
 	}
-	div.sidebar img {
+	img#spaniel {
 		width: 100%;
+		height: 172px;
 		display: block;
 	}
 	div.container, div.footer {
